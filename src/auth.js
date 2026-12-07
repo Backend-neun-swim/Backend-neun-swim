@@ -25,7 +25,7 @@ function parseToken(token) {
 
 /** Mengisi req.user bila header Authorization: Bearer valid. */
 export function attachUser(req, _res, next) {
-  const header = req.get('authorization') || '';
+  const header = (req.headers?.authorization || req.get?.('authorization') || '');
   if (header.startsWith('Bearer ')) {
     const user = parseToken(header.slice(7).trim());
     if (user) req.user = user;
