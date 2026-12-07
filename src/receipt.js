@@ -66,11 +66,9 @@ export function generateReceipt(r) {
 
 /** Set response headers and send a file buffer (PDF/XLSX). */
 export function sendFile(res, buffer, type, fileName) {
-  res.set({
-    'Content-Type': type,
-    'Content-Disposition': `attachment; filename="${fileName}"`,
-    'Content-Length': buffer.length,
-    'Cache-Control': 'no-store',
-  });
-  res.send(buffer);
+  res.setHeader('Content-Type', type);
+  res.setHeader('Content-Disposition', `attachment; filename="${fileName}"`);
+  res.setHeader('Content-Length', buffer.length);
+  res.setHeader('Cache-Control', 'no-store');
+  res.end(buffer);
 }
