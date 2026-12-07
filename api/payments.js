@@ -1,6 +1,6 @@
-import { corsHandler } from '../../../_cors.js';
-import { verifySignature } from '../../../src/signature.js';
-import { handleNotification } from '../../../src/payments.js';
+import { corsHandler } from './_cors.js';
+import { verifySignature } from '../src/signature.js';
+import { handleNotification } from '../src/payments.js';
 
 export default async function handler(req, res) {
   corsHandler(req, res, async () => {

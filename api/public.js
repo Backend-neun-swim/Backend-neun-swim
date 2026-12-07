@@ -1,4 +1,4 @@
-import { corsHandler } from '../_cors.js';
+import { corsHandler } from './_cors.js';
 import { config } from '../src/config.js';
 import { options, PROGRAMS, LEVELS, GENDERS } from '../src/util.js';
 
