@@ -17,7 +17,7 @@
     { "src": "/api/admin/summary", "dest": "/api/admin.js", "methods": ["GET", "OPTIONS"] },
     { "src": "/api/admin/registrations", "dest": "/api/admin.js", "methods": ["GET", "OPTIONS"] },
     { "src": "/api/admin/reports/export", "dest": "/api/admin.js", "methods": ["GET", "OPTIONS"] },
-    { "src": "/health", "dest": "/api/me.js", "methods": ["GET", "OPTIONS"] },
+    { "src": "/health", "dest": "/api/health.js", "methods": ["GET", "OPTIONS"] },
     { "src": "/(.*)", "status": 404 }
   ]
 }
