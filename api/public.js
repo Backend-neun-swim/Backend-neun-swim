@@ -1,6 +1,8 @@
 import { corsHandler } from './_cors.js';
 import { config } from '../src/config.js';
-import { options, PROGRAMS, LEVELS, GENDERS } from '../src/util.js';
+import { PROGRAMS, LEVELS, GENDERS } from '../src/util.js';
+
+const options = (map) => Object.entries(map).map(([value, label]) => ({ value, label }));
 
 export default async function handler(req, res) {
   corsHandler(req, res, async () => {
