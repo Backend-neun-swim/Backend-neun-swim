@@ -8,6 +8,7 @@
     { "src": "/api/auth/google", "dest": "/api/auth.js", "methods": ["POST", "OPTIONS"] },
     { "src": "/api/public/info", "dest": "/api/public.js", "methods": ["GET", "OPTIONS"] },
     { "src": "/api/me", "dest": "/api/me.js", "methods": ["GET", "OPTIONS"] },
+    { "src": "/api/registrations/mine", "dest": "/api/registrations.js", "methods": ["GET", "OPTIONS"] },
     { "src": "/api/registrations", "dest": "/api/registrations.js", "methods": ["GET", "POST", "OPTIONS"] },
     { "src": "/api/registrations/([0-9]+)", "dest": "/api/registration.js?id=$1", "methods": ["GET", "OPTIONS"] },
     { "src": "/api/registrations/([0-9]+)/pay", "dest": "/api/registration-action.js?id=$1&action=pay", "methods": ["POST", "OPTIONS"] },
