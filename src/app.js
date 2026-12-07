@@ -29,6 +29,20 @@ export function createApp() {
   const app = express();
   app.disable('x-powered-by');
   app.use(helmet());
+  app.use((_req, res, next) => {
+    const origin = _req.get('origin') || '';
+    const allowed = config.corsOrigins.includes(origin);
+    if (allowed) {
+      res.set('Access-Control-Allow-Origin', origin);
+      res.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+      res.set('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+      res.set('Access-Control-Allow-Credentials', 'true');
+    }
+    if (_req.method === 'OPTIONS') {
+      return res.status(204).end();
+    }
+    next();
+  });
   app.use(express.json({ limit: '100kb' }));
   app.use(attachUser);
 

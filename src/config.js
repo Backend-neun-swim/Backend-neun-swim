@@ -32,6 +32,7 @@ export const config = {
   },
   // URL publik Landing: dipakai Midtrans untuk mengarahkan pengguna kembali setelah membayar.
   landingUrl: (env.LANDING_URL || 'http://localhost:8081').replace(/\/+$/, ''),
+  corsOrigins: list(env.CORS_ORIGINS || 'http://localhost:8081,http://localhost:8082,https://landing-neun-swim.vercel.app,https://cms-neun-swim.vercel.app'),
   mail: {
     enabled: env.MAIL_ENABLED === 'true',
     host: env.MAIL_HOST || 'localhost',
