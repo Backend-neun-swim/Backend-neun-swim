@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "api/**/*.js", "use": "@vercel/node" }
+  ],
+  "routes": [
+    { "src": "/api/auth/login", "dest": "/api/auth/login.js", "methods": ["POST", "OPTIONS"] },
+    { "src": "/api/auth/google", "dest": "/api/auth/google.js", "methods": ["POST", "OPTIONS"] },
+    { "src": "/api/public/info", "dest": "/api/public/info.js", "methods": ["GET", "OPTIONS"] },
+    { "src": "/api/me", "dest": "/api/me.js", "methods": ["GET", "OPTIONS"] },
+    { "src": "/api/registrations", "dest": "/api/registrations/index.js", "methods": ["GET", "POST", "OPTIONS"] },
+    { "src": "/api/registrations/([0-9]+)", "dest": "/api/registrations/[id]/index.js", "methods": ["GET", "OPTIONS"] },
+    { "src": "/api/registrations/([0-9]+)/pay", "dest": "/api/registrations/[id]/pay.js", "methods": ["POST", "OPTIONS"] },
+    { "src": "/api/registrations/([0-9]+)/sync", "dest": "/api/registrations/[id]/sync.js", "methods": ["POST", "OPTIONS"] },
+    { "src": "/api/registrations/([0-9]+)/receipt", "dest": "/api/registrations/[id]/receipt.js", "methods": ["GET", "OPTIONS"] },
+    { "src": "/api/payments/midtrans/notification", "dest": "/api/payments/midtrans/notification.js", "methods": ["POST", "OPTIONS"] },
+    { "src": "/api/admin/summary", "dest": "/api/admin/summary.js", "methods": ["GET", "OPTIONS"] },
+    { "src": "/api/admin/registrations", "dest": "/api/admin/registrations.js", "methods": ["GET", "OPTIONS"] },
+    { "src": "/api/admin/reports/export", "dest": "/api/admin/reports/export.js", "methods": ["GET", "OPTIONS"] },
+    { "src": "/health", "dest": "/api/me.js", "methods": ["GET", "OPTIONS"] },
+    { "src": "/(.*)", "dest": "/api/me.js", "status": 404 }
+  ]
+}
